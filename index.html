@@ -176,6 +176,248 @@
       border-color: rgba(242, 202, 107, 0.3);
     }
 
+    /* 마감 안내 배너 */
+    .closed-notice {
+      display: none;
+      background: rgba(242, 202, 107, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #ffeecd;
+    }
+
+    .closed-notice .cn-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .closed-notice .cn-sub {
+      color: var(--text-sub);
+      font-size: 12.5px;
+    }
+
+    /* 최종 종가 & TOP 2 결과 카드 */
+    .final-card {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(242, 202, 107, 0.32) 0%, transparent 55%),
+        linear-gradient(135deg, #4a1024 0%, #2a0a18 46%, #3d0f1f 100%);
+      border: 2px solid rgba(242, 202, 107, 0.62);
+      border-radius: 24px;
+      padding: 22px 18px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow:
+        0 0 0 1px rgba(255, 229, 158, 0.18) inset,
+        0 18px 48px rgba(0, 0, 0, 0.5),
+        0 0 44px rgba(242, 202, 107, 0.18);
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(242, 202, 107, 0.24);
+      border-radius: 19px;
+      pointer-events: none;
+    }
+
+    .final-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-trophy {
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(242, 202, 107, 0.55));
+    }
+
+    .final-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffe6ad;
+    }
+
+    .final-price {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 8px 0 2px;
+      color: #fff6df;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 3px 18px rgba(242, 202, 107, 0.55), 0 1px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .final-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 11.5px;
+      color: rgba(255, 235, 205, 0.72);
+      letter-spacing: 0.02em;
+    }
+
+    .final-winners {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    @media (min-width: 620px) {
+      .final-winners {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .final-winner {
+      background: rgba(12, 4, 9, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
+      padding: 11px 13px;
+    }
+
+    .final-winner.first {
+      background: linear-gradient(135deg, rgba(242, 202, 107, 0.22), rgba(12, 4, 9, 0.42));
+      border-color: rgba(242, 202, 107, 0.62);
+    }
+
+    .fw-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .fw-medal {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .fw-rank {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffe6ad;
+    }
+
+    .fw-prize {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffd9e4;
+      background: rgba(217, 59, 107, 0.28);
+      border: 1px solid rgba(217, 59, 107, 0.42);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .fw-body {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fw-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .fw-price {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff6df;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fw-diff {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(255, 235, 205, 0.66);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 관리자 최종 종가 확정 */
+    .admin-final-box {
+      background: rgba(242, 202, 107, 0.08);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .admin-final-status {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .admin-final-status strong {
+      color: var(--gold-bright);
+    }
+
+    .admin-final-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .admin-final-row input.fld-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+
+    .btn-mini-gold {
+      background: linear-gradient(135deg, #e7ba56, #c6922c);
+      border: none;
+      color: #1c0c13;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* Grid layout */
     .grid {
       display: grid;
@@ -851,6 +1093,24 @@
       </div>
     </section>
 
+    <!-- 응모 마감 안내 (최종 종가 확정 전) -->
+    <section class="closed-notice" id="closedNotice">
+      <div class="cn-title">🔒 응모가 마감되었습니다</div>
+      <div>12/31 미국 장 종가가 확정되면 <strong style="color:var(--gold-bright);">최종 종가</strong>와 <strong style="color:var(--gold-bright);">TOP 2</strong>가 이 자리에 자동으로 공개됩니다. (한국시간 1/1 오전 7시 이후)</div>
+      <div class="cn-sub" style="margin-top:6px;">판정 기준: 2026-12-31 미국 동부시간 WTI 정규장 종가</div>
+    </section>
+
+    <!-- 최종 종가 & TOP 2 결과 카드 -->
+    <section class="final-card" id="finalCard">
+      <div class="final-head">
+        <span class="final-trophy">🏆</span>
+        <span class="final-title">2026-12-31 WTI 최종 종가 확정</span>
+      </div>
+      <div class="final-price" id="finalPrice">$--.--</div>
+      <div class="final-sub" id="finalSource">12/31 미국장 마감 종가 자동 반영</div>
+      <div class="final-winners" id="finalWinners"></div>
+    </section>
+
     <div class="grid">
       <!-- Left: Current Oil + 1Y Stock Chart -->
       <div class="col">
@@ -1009,6 +1269,16 @@
           <div class="winners-title" id="winnersTitle">🏆 현재 유가 기준 예상 당첨 TOP 2 (선착순 적용)</div>
           <div id="winnersList"></div>
         </div>
+        <div class="admin-final-box">
+          <div class="winners-title">🏁 12/31 최종 종가 수동 확정</div>
+          <div class="admin-final-status" id="adminFinalStatus">불러오는 중...</div>
+          <div class="admin-final-row">
+            <input class="fld-input mono" id="finalCloseInput" type="number" step="0.01" min="0" inputmode="decimal" placeholder="예: 77.00" />
+            <button type="button" class="btn-mini-gold" id="setFinalBtn">확정</button>
+            <button type="button" class="btn-mini-ghost" id="clearFinalBtn">초기화</button>
+          </div>
+          <div class="form-msg" id="finalCloseMsg" style="min-height:16px;"></div>
+        </div>
         <div style="font-size:12px;color:var(--text-sub);margin-bottom:8px;font-weight:700;" id="adminTotalLabel">전체 참여 상세 (제출 시각순)</div>
         <div id="adminEntryList"></div>
       </div>
@@ -1062,6 +1332,11 @@
       const belowNamesEl = document.getElementById("belowNames");
       const exactRowEl = document.getElementById("exactRow");
       const entryListEl = document.getElementById("entryList");
+      const closedNoticeEl = document.getElementById("closedNotice");
+      const finalCardEl = document.getElementById("finalCard");
+      const finalPriceEl = document.getElementById("finalPrice");
+      const finalSourceEl = document.getElementById("finalSource");
+      const finalWinnersEl = document.getElementById("finalWinners");
 
       const canvas = document.getElementById("oilChart");
       const chartBox = document.getElementById("chartBox");
@@ -1169,7 +1444,82 @@
           mySubmittedNote.textContent = "12월 31일 WTI 정규장 종가 확정 후 최종 당첨자가 발표됩니다.";
         }
 
+        renderFinal(data);
         drawChart();
+      }
+
+      function renderFinal(data) {
+        const fc = (data.final_close === null || data.final_close === undefined) ? null : Number(data.final_close);
+
+        if (fc === null || isNaN(fc)) {
+          finalCardEl.style.display = "none";
+          closedNoticeEl.style.display = data.is_closed ? "block" : "none";
+          return;
+        }
+
+        closedNoticeEl.style.display = "none";
+        finalCardEl.style.display = "block";
+        finalPriceEl.textContent = "$" + fc.toFixed(2);
+        finalSourceEl.textContent = data.final_close_source === "manual"
+          ? "관리자 수동 확정 종가"
+          : "12/31 미국장 마감 종가 자동 반영";
+
+        finalWinnersEl.textContent = "";
+        const winners = data.winners || [];
+        if (!winners.length) {
+          const p = document.createElement("div");
+          p.className = "empty-state";
+          p.textContent = "참여자가 없어 당첨자가 없습니다.";
+          finalWinnersEl.appendChild(p);
+          return;
+        }
+
+        winners.forEach(function (w) {
+          const box = document.createElement("div");
+          box.className = "final-winner" + (w.rank === 1 ? " first" : "");
+
+          const head = document.createElement("div");
+          head.className = "fw-head";
+
+          const medal = document.createElement("span");
+          medal.className = "fw-medal";
+          medal.textContent = w.rank === 1 ? "🥇" : "🥈";
+
+          const rank = document.createElement("span");
+          rank.className = "fw-rank";
+          rank.textContent = w.rank + "등";
+
+          const prize = document.createElement("span");
+          prize.className = "fw-prize";
+          prize.textContent = w.prize || (w.rank === 1 ? "빌라 엠 로쏘" : "돔 브리알 로제");
+
+          head.appendChild(medal);
+          head.appendChild(rank);
+          head.appendChild(prize);
+
+          const body = document.createElement("div");
+          body.className = "fw-body";
+
+          const nm = document.createElement("span");
+          nm.className = "fw-name";
+          nm.textContent = w.masked_name;
+
+          const pr = document.createElement("span");
+          pr.className = "fw-price";
+          pr.textContent = "예측 $" + Number(w.price).toFixed(2);
+
+          const df = document.createElement("span");
+          df.className = "fw-diff";
+          df.textContent = "오차 $" + Number(w.diff).toFixed(2);
+
+          body.appendChild(nm);
+          body.appendChild(pr);
+          body.appendChild(df);
+
+          box.appendChild(head);
+          box.appendChild(body);
+          finalWinnersEl.appendChild(box);
+        });
       }
 
       function getVisibleSeries() {
@@ -1518,8 +1868,78 @@
         if (e.key === "Enter") adminLoginBtn.click();
       });
 
+      // ── 12/31 최종 종가 수동 확정 ──
+      const finalCloseInput = document.getElementById("finalCloseInput");
+      const setFinalBtn = document.getElementById("setFinalBtn");
+      const clearFinalBtn = document.getElementById("clearFinalBtn");
+      const finalCloseMsg = document.getElementById("finalCloseMsg");
+
+      async function submitFinalClose(price) {
+        finalCloseMsg.textContent = "";
+        finalCloseMsg.className = "form-msg";
+        setFinalBtn.disabled = true;
+        clearFinalBtn.disabled = true;
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "set_final_close", pin: adminPin, price: price })
+          });
+          const d = await res.json();
+          if (!res.ok || !d.ok) {
+            finalCloseMsg.textContent = (d && d.error) || "저장에 실패했습니다.";
+            finalCloseMsg.className = "form-msg err";
+            return;
+          }
+          if (price === null) {
+            finalCloseMsg.textContent = "최종 종가를 초기화했습니다.";
+          } else {
+            finalCloseMsg.textContent = "최종 종가 $" + Number(d.final_close).toFixed(2) + "(으)로 확정했습니다.";
+          }
+          finalCloseMsg.className = "form-msg ok";
+          renderAdmin(d);
+          fetchStatus(false);
+        } catch (e) {
+          finalCloseMsg.textContent = "저장에 실패했습니다. 네트워크 상태를 확인해 주세요.";
+          finalCloseMsg.className = "form-msg err";
+        } finally {
+          setFinalBtn.disabled = false;
+          clearFinalBtn.disabled = false;
+        }
+      }
+
+      setFinalBtn.addEventListener("click", function () {
+        finalCloseMsg.textContent = "";
+        const raw = finalCloseInput.value.trim();
+        const n = parseFloat(raw);
+        if (!raw || isNaN(n) || n <= 0 || n >= 1000) {
+          finalCloseMsg.textContent = "최종 종가를 올바른 숫자로 입력해 주세요. (예: 77.00)";
+          finalCloseMsg.className = "form-msg err";
+          return;
+        }
+        submitFinalClose(n.toFixed(2));
+      });
+
+      clearFinalBtn.addEventListener("click", function () {
+        submitFinalClose(null);
+      });
+
       function renderAdmin(data) {
-        winnersTitle.textContent = "🏆 현재가($" + Number(data.current_price).toFixed(2) + ") 기준 예상 당첨 TOP 2 (선착순)";
+        if (data.final_close !== null && data.final_close !== undefined) {
+          winnersTitle.textContent = "🏆 최종 종가($" + Number(data.final_close).toFixed(2) + ") 기준 확정 TOP 2";
+        } else {
+          winnersTitle.textContent = "🏆 현재가($" + Number(data.current_price).toFixed(2) + ") 기준 예상 당첨 TOP 2 (선착순)";
+        }
+
+        const adminFinalStatus = document.getElementById("adminFinalStatus");
+        if (data.final_close === null || data.final_close === undefined) {
+          adminFinalStatus.innerHTML = "현재 <strong>미확정</strong>입니다. 12/31 미국장 종가가 확정되면 자동 반영되며, 아래에 숫자를 넣으면 즉시 확정됩니다.";
+          finalCloseInput.value = "";
+        } else {
+          adminFinalStatus.innerHTML = "현재 최종 종가 <strong>$" + Number(data.final_close).toFixed(2) + "</strong> · " +
+            (data.final_close_source === "manual" ? "관리자 수동 확정" : "자동 감지(12/31 미국장 종가)") +
+            " · 이 종가 기준으로 TOP 2가 공개됩니다.";
+          finalCloseInput.value = Number(data.final_close).toFixed(2);
+        }
         winnersList.textContent = "";
         const winners = data.winners || [];
         if (winners.length === 0) {
