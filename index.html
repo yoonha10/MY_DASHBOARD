@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>연말 유가 예측 와인 이벤트</title>
+  <meta name="description" content="2026 연말 송년 이벤트 · 배럴당 WTI 유가를 소수점 둘째 자리까지 맞춰 보세요. 가장 근접한 TOP 2에게 와인 1병 선물. 참여 마감 12/31 13:00 (KST)" />
+  <meta name="theme-color" content="#170a14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🍷 배럴당 유가를 맞춰라! · 2026 연말 송년 유가 이벤트" />
+  <meta property="og:description" content="소수점 둘째 자리까지 적중하거나 가장 근접한 TOP 2에게 와인 1병 선물 · 마감 12/31 13:00 (KST)" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      --bg-deep: #120810;
+      --bg-card: rgba(34, 16, 29, 0.86);
+      --bg-card-solid: #22101d;
+      --bg-input: rgba(16, 7, 14, 0.72);
+      --border-gold: rgba(242, 202, 107, 0.28);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --gold: #f2ca6b;
+      --gold-bright: #ffe59e;
+      --wine: #a82b51;
+      --wine-bright: #d93b6b;
+      --text-main: #f9f2eb;
+      --text-sub: #c6b2ba;
+      --text-dim: #8f7781;
+      --up: #ff6b78;
+      --up-bg: rgba(255, 107, 120, 0.14);
+      --down: #64b5ff;
+      --down-bg: rgba(100, 181, 255, 0.14);
+      --ok: #6ee7b7;
+      --radius: 18px;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-serif: "Hahmlet", "Pretendard", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(168, 43, 81, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(242, 202, 107, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #170a14 0%, #10060e 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .sparkle-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(2px 2px at 18% 22%, rgba(255, 229, 158, 0.65) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 72% 18%, rgba(255, 229, 158, 0.55) 50%, transparent 51%),
+        radial-gradient(2px 2px at 42% 65%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 88% 78%, rgba(242, 202, 107, 0.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 10% 82%, rgba(255, 255, 255, 0.35) 50%, transparent 51%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(64, 20, 40, 0.9), rgba(26, 11, 22, 0.94));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(242, 202, 107, 0.13);
+      border: 1px solid rgba(242, 202, 107, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1.title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #fff8ee;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    .subtitle strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .admin-trigger {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .admin-trigger:hover {
+      background: rgba(242, 202, 107, 0.14);
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+    }
+
+    .rule-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .pill.accent {
+      color: var(--gold-bright);
+      border-color: rgba(242, 202, 107, 0.3);
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      min-width: 0;
+    }
+
+    .card.gold-border {
+      border-color: var(--border-gold);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff6ea;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Oil ticker */
+    .ticker-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .oil-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .oil-price {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .oil-unit {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .oil-change {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .oil-change.up {
+      color: var(--up);
+      background: var(--up-bg);
+    }
+
+    .oil-change.down {
+      color: var(--down);
+      background: var(--down-bg);
+    }
+
+    .oil-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    /* Chart */
+    .range-tabs {
+      display: flex;
+      gap: 4px;
+      margin: 12px 0 8px;
+    }
+
+    .range-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .range-btn.active {
+      background: rgba(242, 202, 107, 0.16);
+      border-color: rgba(242, 202, 107, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: rgba(11, 5, 10, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    canvas#oilChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(20, 9, 17, 0.9);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      pointer-events: none;
+      display: none;
+      line-height: 1.45;
+      z-index: 2;
+    }
+
+    .chart-tooltip .tt-date {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .chart-tooltip .tt-vals {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .chart-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-mini {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .stat-mini .lbl {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .stat-mini .val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form */
+    .warn-box {
+      background: rgba(217, 59, 107, 0.14);
+      border: 1px solid rgba(217, 59, 107, 0.42);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #ffd9e4;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .field-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.fld-lbl {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input.fld-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input.fld-input.mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input.fld-input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #c93762, #932145);
+      color: #fff9f2;
+      border: 1px solid rgba(255, 229, 158, 0.35);
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .confirm-panel {
+      display: none;
+      margin-top: 10px;
+      background: rgba(242, 202, 107, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .confirm-panel p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #fff3da;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      flex: 1.4;
+      background: linear-gradient(135deg, #e7ba56, #c6922c);
+      border: none;
+      color: #1c0c13;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-msg {
+      margin-top: 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      min-height: 18px;
+    }
+
+    .form-msg.err {
+      color: #ff8a97;
+    }
+
+    .form-msg.ok {
+      color: var(--ok);
+    }
+
+    .submitted-card {
+      background: rgba(110, 231, 183, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .submitted-card .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 4px;
+    }
+
+    .submitted-card .detail {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .submitted-card .note {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* Public summary */
+    .total-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(242, 202, 107, 0.09);
+      border: 1px solid rgba(242, 202, 107, 0.28);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .total-banner .lbl {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .total-banner .cnt {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .dir-box {
+      border-radius: 13px;
+      padding: 10px 11px;
+      border: 1px solid transparent;
+    }
+
+    .dir-box.up {
+      background: var(--up-bg);
+      border-color: rgba(255, 107, 120, 0.3);
+    }
+
+    .dir-box.down {
+      background: var(--down-bg);
+      border-color: rgba(100, 181, 255, 0.3);
+    }
+
+    .dir-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dir-box.up .dir-head { color: #ff9ca5; }
+    .dir-box.down .dir-head { color: #95ccff; }
+
+    .dir-names {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #f6edf2;
+      word-break: keep-all;
+    }
+
+    .exact-row {
+      display: none;
+      margin-bottom: 12px;
+      background: rgba(242, 202, 107, 0.14);
+      border: 1px solid var(--border-gold);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: var(--gold-bright);
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .entry-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+
+    .entry-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .entry-ord {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      background: rgba(242, 202, 107, 0.12);
+      border-radius: 6px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .entry-name {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .entry-time {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    .entry-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .entry-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .dir-tag.up { color: var(--up); background: var(--up-bg); }
+    .dir-tag.down { color: var(--down); background: var(--down-bg); }
+    .dir-tag.exact { color: var(--gold-bright); background: rgba(242, 202, 107, 0.18); }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 10px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 7, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #1f0e1a;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-sub);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .winners-box {
+      background: linear-gradient(135deg, rgba(242, 202, 107, 0.16), rgba(168, 43, 81, 0.22));
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .winners-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .winner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .winner-row:first-of-type {
+      border-top: none;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+
+    .admin-del {
+      background: rgba(255, 107, 120, 0.15);
+      border: 1px solid rgba(255, 107, 120, 0.35);
+      color: #ff9ca5;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkle-bg"></div>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">🍷 2026 연말 송년 유가 이벤트</div>
+          <h1 class="title">배럴당 유가를 맞춰라!</h1>
+          <p class="subtitle">
+            소수점 둘째 자리까지 적중하거나 가장 근접한 <strong>TOP 2</strong>에게 와인 1병 선물
+          </p>
+        </div>
+        <button type="button" class="admin-trigger" id="openAdminBtn">🔐 관리자</button>
+      </div>
+      <div class="rule-pills">
+        <span class="pill accent">📌 마감 12/31 13:00 (KST) · 판정 12/31 WTI 종가 기준</span>
+        <span class="pill">🍾 동률 시 선착순 당첨</span>
+        <span class="pill">⚠️ 제출 후 수정·재참여 불가</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Left: Current Oil + 1Y Stock Chart -->
+      <div class="col">
+        <section class="card gold-border">
+          <div class="card-head">
+            <h2 class="card-title">📈 현재 국제유가 (WTI 선물)</h2>
+            <button type="button" class="refresh-btn" id="refreshBtn">↻ 새로고침</button>
+          </div>
+
+          <div class="ticker-row">
+            <div class="oil-price-wrap">
+              <span class="oil-price" id="curPrice">$--.--</span>
+              <span class="oil-unit">USD / 배럴</span>
+            </div>
+            <span class="oil-change" id="curChange">--</span>
+          </div>
+
+          <div class="oil-meta">
+            <span id="oilLabel">WTI 원유 선물 (CL=F)</span>
+            <span id="fetchedAt">기준 시각 불러오는 중...</span>
+          </div>
+
+          <div class="range-tabs">
+            <button type="button" class="range-btn" data-days="22">1개월</button>
+            <button type="button" class="range-btn" data-days="65">3개월</button>
+            <button type="button" class="range-btn" data-days="130">6개월</button>
+            <button type="button" class="range-btn active" data-days="999">1년</button>
+          </div>
+
+          <div class="chart-box" id="chartBox">
+            <canvas id="oilChart"></canvas>
+            <div class="chart-tooltip" id="chartTooltip">
+              <div class="tt-date" id="ttDate">-</div>
+              <div class="tt-vals" id="ttVals">-</div>
+            </div>
+          </div>
+
+          <div class="chart-stats">
+            <div class="stat-mini">
+              <div class="lbl">전일 종가</div>
+              <div class="val" id="prevClose">$--</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">1년 최고</div>
+              <div class="val" id="high52">$--</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">1년 최저</div>
+              <div class="val" id="low52">$--</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Prediction Form + Public Board -->
+      <div class="col">
+        <section class="card" id="predictSection">
+          <div class="card-head">
+            <h2 class="card-title">✍️ 유가 예측 참여하기</h2>
+          </div>
+
+          <div id="formContainer">
+            <div class="warn-box">
+              <strong>수정 / 재참여 불가 안내</strong><br />
+              한 번 제출하면 금액 변경이나 재참여가 불가능합니다. 같은 달러를 적어낸 경우 먼저 제출한 분이 우선 당첨됩니다.
+            </div>
+
+            <div class="field-group">
+              <div>
+                <label class="fld-lbl" for="inputName">이름 (실명)</label>
+                <input class="fld-input" id="inputName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="off" />
+              </div>
+              <div>
+                <label class="fld-lbl" for="inputPrice">예측 유가 (USD)</label>
+                <input class="fld-input mono" id="inputPrice" type="number" step="0.01" min="1" max="999.99" inputmode="decimal" placeholder="예: 76.95" />
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="preSubmitBtn">예측 유가 제출하기</button>
+
+            <div class="confirm-panel" id="confirmPanel">
+              <p id="confirmText"></p>
+              <div class="confirm-actions">
+                <button type="button" class="btn-cancel" id="cancelConfirmBtn">다시 입력</button>
+                <button type="button" class="btn-confirm" id="finalSubmitBtn">확인 · 최종 제출</button>
+              </div>
+            </div>
+
+            <div class="form-msg" id="formMsg"></div>
+          </div>
+
+          <div id="submittedContainer" style="display:none;">
+            <div class="submitted-card">
+              <div class="badge" id="submittedBadge">✓ 참여 완료 · 수정/재참여 불가</div>
+              <div class="detail" id="mySubmittedDetail"></div>
+              <div class="note" id="mySubmittedNote"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">🥂 실시간 참여 현황판</h2>
+            <span style="font-size:11.5px;color:var(--text-dim);">참여순 공개</span>
+          </div>
+
+          <div class="total-banner">
+            <span class="lbl">총 참여 인원</span>
+            <span class="cnt" id="totalCount">0명</span>
+          </div>
+
+          <div class="dir-grid">
+            <div class="dir-box up">
+              <div class="dir-head">
+                <span>▲ 현재가 위</span>
+                <span id="aboveCount">0명</span>
+              </div>
+              <div class="dir-names" id="aboveNames">-</div>
+            </div>
+            <div class="dir-box down">
+              <div class="dir-head">
+                <span>▼ 현재가 아래</span>
+                <span id="belowCount">0명</span>
+              </div>
+              <div class="dir-names" id="belowNames">-</div>
+            </div>
+          </div>
+
+          <div class="exact-row" id="exactRow"></div>
+
+          <div class="entry-list" id="entryList">
+            <div class="empty-state">아직 참여자가 없습니다. 첫 번째 주인공이 되어 보세요!</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="modal-title">🔐 관리자 전용 현황</h3>
+        <button type="button" class="modal-close" id="closeAdminBtn">✕</button>
+      </div>
+
+      <div id="adminAuthView">
+        <label class="fld-lbl" for="adminPinInput">관리자 비밀번호</label>
+        <input class="fld-input mono" id="adminPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 4자리" style="margin-bottom:10px;" />
+        <button type="button" class="btn-primary" id="adminLoginBtn">관리창 열기</button>
+        <div class="form-msg err" id="adminErrMsg"></div>
+      </div>
+
+      <div id="adminDataView" style="display:none;">
+        <div class="winners-box">
+          <div class="winners-title" id="winnersTitle">🏆 현재 유가 기준 예상 당첨 TOP 2 (선착순 적용)</div>
+          <div id="winnersList"></div>
+        </div>
+        <div style="font-size:12px;color:var(--text-sub);margin-bottom:8px;font-weight:700;" id="adminTotalLabel">전체 참여 상세 (제출 시각순)</div>
+        <div id="adminEntryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API_URL = "https://script.google.com/macros/s/AKfycbyVbtFZPkeTy2UmVdssKZCBPo3EvVfkaUnPaLxvbnN8mbx6dOqRv8n2Ba439g1TY4iaPA/exec";
+      const TOKEN_KEY = "oil_event_client_token_v1";
+      let clientToken = "";
+      try {
+        clientToken = localStorage.getItem(TOKEN_KEY) || "";
+        if (!clientToken) {
+          clientToken = "t_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          localStorage.setItem(TOKEN_KEY, clientToken);
+        }
+      } catch (e) {
+        clientToken = "t_mem_" + Date.now().toString(36);
+      }
+
+      let state = window.__INITIAL_DATA__ || window.initialData || null;
+      let chartDays = 999;
+      let adminPin = "";
+      let hoverIdx = -1;
+
+      const curPriceEl = document.getElementById("curPrice");
+      const curChangeEl = document.getElementById("curChange");
+      const fetchedAtEl = document.getElementById("fetchedAt");
+      const prevCloseEl = document.getElementById("prevClose");
+      const high52El = document.getElementById("high52");
+      const low52El = document.getElementById("low52");
+
+      const inputName = document.getElementById("inputName");
+      const inputPrice = document.getElementById("inputPrice");
+      const preSubmitBtn = document.getElementById("preSubmitBtn");
+      const confirmPanel = document.getElementById("confirmPanel");
+      const confirmText = document.getElementById("confirmText");
+      const cancelConfirmBtn = document.getElementById("cancelConfirmBtn");
+      const finalSubmitBtn = document.getElementById("finalSubmitBtn");
+      const formMsg = document.getElementById("formMsg");
+      const formContainer = document.getElementById("formContainer");
+      const submittedContainer = document.getElementById("submittedContainer");
+      const mySubmittedDetail = document.getElementById("mySubmittedDetail");
+      const mySubmittedNote = document.getElementById("mySubmittedNote");
+
+      const totalCountEl = document.getElementById("totalCount");
+      const aboveCountEl = document.getElementById("aboveCount");
+      const belowCountEl = document.getElementById("belowCount");
+      const aboveNamesEl = document.getElementById("aboveNames");
+      const belowNamesEl = document.getElementById("belowNames");
+      const exactRowEl = document.getElementById("exactRow");
+      const entryListEl = document.getElementById("entryList");
+
+      const canvas = document.getElementById("oilChart");
+      const chartBox = document.getElementById("chartBox");
+      const tooltip = document.getElementById("chartTooltip");
+      const ttDate = document.getElementById("ttDate");
+      const ttVals = document.getElementById("ttVals");
+
+      function fmtUsd(val) {
+        if (val === null || val === undefined || isNaN(val)) return "$--.--";
+        return "$" + Number(val).toFixed(2);
+      }
+
+      function renderAll(data) {
+        if (!data || !data.oil) return;
+        state = data;
+        const oil = data.oil;
+
+        curPriceEl.textContent = fmtUsd(oil.current_price);
+        const chg = Number(oil.change_val || 0);
+        const pct = Number(oil.change_pct || 0);
+        const sign = chg > 0 ? "+" : "";
+        const arrow = chg > 0 ? "▲ " : (chg < 0 ? "▼ " : "");
+        curChangeEl.textContent = arrow + sign + chg.toFixed(2) + " (" + sign + pct.toFixed(2) + "%)";
+        curChangeEl.className = "oil-change " + (chg >= 0 ? "up" : "down");
+
+        fetchedAtEl.textContent = "업데이트: " + (oil.fetched_at || "-");
+        prevCloseEl.textContent = fmtUsd(oil.prev_close);
+        high52El.textContent = fmtUsd(oil.high_52w);
+        low52El.textContent = fmtUsd(oil.low_52w);
+
+        const sum = data.summary || {};
+        totalCountEl.textContent = (sum.total_count || 0) + "명";
+        aboveCountEl.textContent = (sum.above_count || 0) + "명";
+        belowCountEl.textContent = (sum.below_count || 0) + "명";
+        aboveNamesEl.textContent = (sum.above_names && sum.above_names.length) ? sum.above_names.join(", ") : "없음";
+        belowNamesEl.textContent = (sum.below_names && sum.below_names.length) ? sum.below_names.join(", ") : "없음";
+
+        if (sum.exact_count && sum.exact_count > 0) {
+          exactRowEl.style.display = "block";
+          exactRowEl.textContent = "🎯 현재가 정확히 적중 (" + sum.exact_count + "명): " + sum.exact_names.join(", ");
+        } else {
+          exactRowEl.style.display = "none";
+        }
+
+        // Public list
+        entryListEl.textContent = "";
+        const entries = data.public_entries || [];
+        if (entries.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "empty-state";
+          emp.textContent = "아직 참여자가 없습니다. 첫 번째 주인공이 되어 보세요!";
+          entryListEl.appendChild(emp);
+        } else {
+          entries.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "entry-item";
+
+            const left = document.createElement("div");
+            left.className = "entry-left";
+
+            const ord = document.createElement("span");
+            ord.className = "entry-ord";
+            ord.textContent = "#" + item.order;
+
+            const nm = document.createElement("span");
+            nm.className = "entry-name";
+            nm.textContent = item.masked_name;
+
+            const tm = document.createElement("span");
+            tm.className = "entry-time";
+            tm.textContent = (item.created_at_short || "") + " 제출";
+
+            left.appendChild(ord);
+            left.appendChild(nm);
+            left.appendChild(tm);
+
+            const right = document.createElement("div");
+            right.className = "entry-right";
+
+            const pr = document.createElement("span");
+            pr.className = "entry-price";
+            pr.textContent = item.masked_price || "$--.##";
+
+            right.appendChild(pr);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            entryListEl.appendChild(row);
+          });
+        }
+
+        const submittedBadge = document.getElementById("submittedBadge");
+        if (data.my_entry) {
+          formContainer.style.display = "none";
+          submittedContainer.style.display = "block";
+          submittedBadge.textContent = "✓ 참여 완료 · 수정/재참여 불가";
+          mySubmittedDetail.textContent =
+            "#" + data.my_entry.order + " · " + data.my_entry.masked_name + " · " + fmtUsd(data.my_entry.price);
+          mySubmittedNote.textContent = "제출된 예측값은 공개 현황판에 소수점 비공개($##.##)로 반영되었으며 수정 및 재참여가 불가합니다.";
+        } else if (data.is_closed) {
+          formContainer.style.display = "none";
+          submittedContainer.style.display = "block";
+          submittedBadge.textContent = "⏰ 참여 마감";
+          mySubmittedDetail.textContent = "2026-12-31 13:00 (KST) 참여가 마감되었습니다.";
+          mySubmittedNote.textContent = "12월 31일 WTI 정규장 종가 확정 후 최종 당첨자가 발표됩니다.";
+        }
+
+        drawChart();
+      }
+
+      function getVisibleSeries() {
+        const all = (state && state.oil && state.oil.series) ? state.oil.series : [];
+        if (all.length <= chartDays) return all;
+        return all.slice(all.length - chartDays);
+      }
+
+      function drawChart() {
+        const series = getVisibleSeries();
+        const rect = chartBox.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        if (!series.length) {
+          ctx.fillStyle = "#8f7781";
+          ctx.font = "12px Pretendard, sans-serif";
+          ctx.fillText("차트 데이터를 불러오는 중...", 16, h / 2);
+          return;
+        }
+
+        const padL = 12;
+        const padR = 54;
+        const padT = 18;
+        const padB = 26;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        let minV = Infinity;
+        let maxV = -Infinity;
+        series.forEach(function (pt) {
+          if (pt.c < minV) minV = pt.c;
+          if (pt.c > maxV) maxV = pt.c;
+        });
+        if (maxV === minV) {
+          maxV += 1;
+          minV -= 1;
+        }
+        const padRange = (maxV - minV) * 0.12;
+        minV -= padRange;
+        maxV += padRange;
+
+        function xOf(i) {
+          if (series.length === 1) return padL + plotW / 2;
+          return padL + (i / (series.length - 1)) * plotW;
+        }
+
+        function yOf(v) {
+          return padT + ((maxV - v) / (maxV - minV)) * plotH;
+        }
+
+        // Grid lines + Y labels
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+        ctx.lineWidth = 1;
+        ctx.fillStyle = "#8f7781";
+        ctx.font = "10.5px JetBrains Mono, monospace";
+        ctx.textAlign = "left";
+        const steps = 4;
+        for (let s = 0; s <= steps; s++) {
+          const val = minV + ((maxV - minV) * s) / steps;
+          const y = yOf(val);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText("$" + val.toFixed(1), w - padR + 6, y + 3);
+        }
+
+        // X date labels
+        ctx.textAlign = "center";
+        const xMarks = [0, Math.floor((series.length - 1) / 2), series.length - 1];
+        xMarks.forEach(function (idx) {
+          if (series[idx]) {
+            const x = xOf(idx);
+            const label = series[idx].d.slice(2, 7);
+            ctx.fillText(label, Math.min(Math.max(x, padL + 18), w - padR - 18), h - 8);
+          }
+        });
+
+        const firstC = series[0].c;
+        const lastC = series[series.length - 1].c;
+        const lineColor = lastC >= firstC ? "#ff6b78" : "#64b5ff";
+        const gradTop = lastC >= firstC ? "rgba(255, 107, 120, 0.28)" : "rgba(100, 181, 255, 0.28)";
+
+        // Area fill
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, gradTop);
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+        ctx.beginPath();
+        series.forEach(function (pt, idx) {
+          const x = xOf(idx);
+          const y = yOf(pt.c);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(xOf(series.length - 1), padT + plotH);
+        ctx.lineTo(xOf(0), padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Line
+        ctx.beginPath();
+        series.forEach(function (pt, idx) {
+          const x = xOf(idx);
+          const y = yOf(pt.c);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Current price dashed line
+        const curY = yOf(lastC);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(242, 202, 107, 0.55)";
+        ctx.beginPath();
+        ctx.moveTo(padL, curY);
+        ctx.lineTo(w - padR, curY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Hover crosshair
+        if (hoverIdx >= 0 && hoverIdx < series.length) {
+          const pt = series[hoverIdx];
+          const hx = xOf(hoverIdx);
+          const hy = yOf(pt.c);
+
+          ctx.strokeStyle = "rgba(242, 202, 107, 0.7)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, padT);
+          ctx.lineTo(hx, padT + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffe59e";
+          ctx.beginPath();
+          ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          tooltip.style.display = "block";
+          ttDate.textContent = pt.d;
+          ttVals.textContent = "종가 $" + pt.c.toFixed(2) + " (고 $" + pt.h.toFixed(2) + " / 저 $" + pt.l.toFixed(2) + ")";
+        } else {
+          tooltip.style.display = "none";
+        }
+      }
+
+      function handlePointer(clientX) {
+        const series = getVisibleSeries();
+        if (!series.length) return;
+        const rect = chartBox.getBoundingClientRect();
+        const padL = 12;
+        const padR = 54;
+        const plotW = rect.width - padL - padR;
+        const rel = Math.min(Math.max(clientX - rect.left - padL, 0), plotW);
+        const idx = Math.round((rel / plotW) * (series.length - 1));
+        hoverIdx = Math.min(Math.max(idx, 0), series.length - 1);
+        drawChart();
+      }
+
+      chartBox.addEventListener("mousemove", function (e) { handlePointer(e.clientX); });
+      chartBox.addEventListener("mouseleave", function () { hoverIdx = -1; drawChart(); });
+      chartBox.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      chartBox.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+
+      document.querySelectorAll(".range-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".range-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          chartDays = parseInt(btn.getAttribute("data-days"), 10) || 999;
+          hoverIdx = -1;
+          drawChart();
+        });
+      });
+
+      window.addEventListener("resize", drawChart);
+
+      async function fetchStatus(forceRefresh) {
+        try {
+          const url = API_URL + "?token=" + encodeURIComponent(clientToken) + (forceRefresh ? "&refresh=1" : "");
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          renderAll(data);
+        } catch (e) {
+          // 네트워크 오류 시 마지막으로 받은 데이터를 그대로 유지
+          if (!state) {
+            fetchedAtEl.textContent = "현황을 불러오지 못했습니다. 새로고침을 눌러 주세요.";
+          }
+        }
+      }
+
+      document.getElementById("refreshBtn").addEventListener("click", function () {
+        fetchStatus(true);
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          fetchStatus(false);
+        }
+      });
+
+      // Prediction flow
+      preSubmitBtn.addEventListener("click", function () {
+        formMsg.textContent = "";
+        formMsg.className = "form-msg";
+        const nm = inputName.value.trim();
+        const pr = parseFloat(inputPrice.value);
+
+        if (!nm) {
+          formMsg.textContent = "이름을 입력해 주세요.";
+          formMsg.className = "form-msg err";
+          return;
+        }
+        if (isNaN(pr) || pr <= 0 || pr >= 1000) {
+          formMsg.textContent = "예측 유가를 올바른 숫자로 입력해 주세요. (예: 76.95)";
+          formMsg.className = "form-msg err";
+          return;
+        }
+
+        const fixedPr = pr.toFixed(2);
+        inputPrice.value = fixedPr;
+        confirmText.textContent =
+          nm + "님, $" + fixedPr + "로 참여할까요? 제출하시면 수정 및 재참여가 불가능하며 공개창에 바로 표시됩니다.";
+        confirmPanel.style.display = "block";
+        preSubmitBtn.style.display = "none";
+      });
+
+      cancelConfirmBtn.addEventListener("click", function () {
+        confirmPanel.style.display = "none";
+        preSubmitBtn.style.display = "block";
+      });
+
+      finalSubmitBtn.addEventListener("click", async function () {
+        finalSubmitBtn.disabled = true;
+        formMsg.textContent = "";
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "predict",
+              name: inputName.value.trim(),
+              price: parseFloat(inputPrice.value).toFixed(2),
+              client_token: clientToken
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            formMsg.textContent = data.error || "제출에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+            formMsg.className = "form-msg err";
+            confirmPanel.style.display = "none";
+            preSubmitBtn.style.display = "block";
+          } else {
+            renderAll(data);
+          }
+        } catch (e) {
+          formMsg.textContent = "제출에 실패했습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.";
+          formMsg.className = "form-msg err";
+          confirmPanel.style.display = "none";
+          preSubmitBtn.style.display = "block";
+        } finally {
+          finalSubmitBtn.disabled = false;
+        }
+      });
+
+      // Admin Modal
+      const adminModal = document.getElementById("adminModal");
+      const openAdminBtn = document.getElementById("openAdminBtn");
+      const closeAdminBtn = document.getElementById("closeAdminBtn");
+      const adminAuthView = document.getElementById("adminAuthView");
+      const adminDataView = document.getElementById("adminDataView");
+      const adminPinInput = document.getElementById("adminPinInput");
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+      const adminErrMsg = document.getElementById("adminErrMsg");
+      const winnersTitle = document.getElementById("winnersTitle");
+      const winnersList = document.getElementById("winnersList");
+      const adminTotalLabel = document.getElementById("adminTotalLabel");
+      const adminEntryList = document.getElementById("adminEntryList");
+
+      openAdminBtn.addEventListener("click", function () {
+        adminErrMsg.textContent = "";
+        if (adminPin) {
+          loadAdminData(adminPin);
+        } else {
+          adminAuthView.style.display = "block";
+          adminDataView.style.display = "none";
+          adminPinInput.value = "";
+        }
+        adminModal.classList.add("open");
+      });
+
+      closeAdminBtn.addEventListener("click", function () {
+        adminModal.classList.remove("open");
+      });
+
+      adminModal.addEventListener("click", function (e) {
+        if (e.target === adminModal) adminModal.classList.remove("open");
+      });
+
+      async function loadAdminData(pin) {
+        adminErrMsg.textContent = "";
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "admin_list", pin: pin })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            adminPin = "";
+            adminErrMsg.textContent = data.error || "비밀번호를 확인해 주세요.";
+            return;
+          }
+          adminPin = pin;
+          adminAuthView.style.display = "none";
+          adminDataView.style.display = "block";
+          renderAdmin(data);
+        } catch (e) {
+          adminErrMsg.textContent = "관리자 데이터를 불러올 수 없습니다.";
+        }
+      }
+
+      adminLoginBtn.addEventListener("click", function () {
+        const pin = adminPinInput.value.trim();
+        if (!pin) {
+          adminErrMsg.textContent = "비밀번호를 입력해 주세요.";
+          return;
+        }
+        loadAdminData(pin);
+      });
+
+      adminPinInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") adminLoginBtn.click();
+      });
+
+      function renderAdmin(data) {
+        winnersTitle.textContent = "🏆 현재가($" + Number(data.current_price).toFixed(2) + ") 기준 예상 당첨 TOP 2 (선착순)";
+        winnersList.textContent = "";
+        const winners = data.winners || [];
+        if (winners.length === 0) {
+          const p = document.createElement("div");
+          p.style.fontSize = "12.5px";
+          p.style.color = "var(--text-sub)";
+          p.textContent = "아직 참여자가 없습니다.";
+          winnersList.appendChild(p);
+        } else {
+          winners.forEach(function (w, i) {
+            const row = document.createElement("div");
+            row.className = "winner-row";
+
+            const left = document.createElement("span");
+            left.textContent = (i === 0 ? "🥇 1위 " : "🥈 2위 ") + w.name + " (#" + w.order + ")";
+
+            const right = document.createElement("span");
+            right.style.fontFamily = "var(--font-mono)";
+            right.textContent = "$" + Number(w.price).toFixed(2) + " (오차 $" + Number(w.diff).toFixed(2) + ")";
+
+            row.appendChild(left);
+            row.appendChild(right);
+            winnersList.appendChild(row);
+          });
+        }
+
+        adminTotalLabel.textContent = "전체 참여 상세 · 총 " + (data.total_count || 0) + "명 (실명·정확한 제출 시각)";
+        adminEntryList.textContent = "";
+        const entries = data.entries || [];
+        if (entries.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "empty-state";
+          emp.textContent = "제출된 내역이 없습니다.";
+          adminEntryList.appendChild(emp);
+        } else {
+          entries.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "admin-row";
+
+            const info = document.createElement("div");
+            info.style.minWidth = "0";
+
+            const topLine = document.createElement("div");
+            topLine.style.fontWeight = "700";
+            topLine.style.color = "#fff";
+            topLine.textContent =
+              "#" + item.order + " " + item.name + " (" + item.masked_name + ") · $" + Number(item.price).toFixed(2);
+
+            const subLine = document.createElement("div");
+            subLine.style.fontSize = "11.5px";
+            subLine.style.color = "var(--text-sub)";
+            subLine.style.fontFamily = "var(--font-mono)";
+            subLine.textContent =
+              item.created_at + " · 오차 $" + Number(item.diff).toFixed(2);
+
+            info.appendChild(topLine);
+            info.appendChild(subLine);
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "admin-del";
+            delBtn.textContent = "삭제";
+            delBtn.addEventListener("click", async function () {
+              delBtn.disabled = true;
+              try {
+                const res = await fetch(API_URL, {
+                  method: "POST",
+                  body: JSON.stringify({ action: "admin_delete", pin: adminPin, entry_id: item.id })
+                });
+                const d = await res.json();
+                if (res.ok && d.ok) {
+                  renderAdmin(d);
+                  fetchStatus(false);
+                } else {
+                  adminTotalLabel.textContent = "삭제 실패: " + ((d && d.error) || "다시 시도해 주세요.");
+                }
+              } finally {
+                delBtn.disabled = false;
+              }
+            });
+
+            row.appendChild(info);
+            row.appendChild(delBtn);
+            adminEntryList.appendChild(row);
+          });
+        }
+      }
+
+      if (state) {
+        renderAll(state);
+      } else {
+        drawChart();
+      }
+      fetchStatus(false);
+    })();
+  </script>
+</body>
+</html>
